@@ -1,0 +1,90 @@
+name:                hbook
+version:             0.1.0.0
+github:              "githubuser/hbook"
+license:             BSD-3-Clause
+author:              "Santiago Suarez"
+maintainer:          "tu@email.com"
+copyright:           "2025"
+
+extra-source-files:
+  - README.md
+  - CHANGELOG.md
+
+dependencies:
+  - base >= 4.7 && < 5
+  - aeson
+  - text
+  - time
+  - servant
+  - servant-server
+  - warp
+  - persistent
+  - persistent-postgresql
+  - persistent-template
+  - monad-logger
+  - transformers
+  - mtl
+  - bytestring
+  - resource-pool
+
+
+
+
+
+ghc-options:
+  - -Wall
+  - -Wcompat
+  - -Widentities
+  - -Wincomplete-record-updates
+  - -Wincomplete-uni-patterns
+  - -Wmissing-export-lists
+  - -Wmissing-home-modules
+  - -Wpartial-fields
+  - -Wredundant-constraints
+
+library:
+  source-dirs: src
+  exposed-modules:
+    # Domain
+    - Domain.Categoria
+    - Domain.Usuario
+    - Domain.Gasto
+    - Domain.Reporte
+    # Modelos
+    - Model.Gasto
+    - Model.Categoria
+    - Model.Usuario
+    # Servicios
+    - Service.GastoService
+    - Service.UsuarioService
+    # Repos
+    - Repository.GastoRepository
+    - Repository.UsuarioRepository
+    # Controllers
+    - Controller.GastoController
+    # Configuracion
+    - Config.PostgreDatabase
+    # Servidor
+    - Server.Server
+
+executables:
+  hbook-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - hbook
+
+tests:
+  hbook-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - hbook
